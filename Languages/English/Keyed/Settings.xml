@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <WDDP_SettingsCategory>Wide Deep Drill Plus</WDDP_SettingsCategory>
-  <WDDP_SettingsWorkSpeed>Work speed multiplier</WDDP_SettingsWorkSpeed>
+  <WDDP_ManualSection>Manual deep drill</WDDP_ManualSection>
+  <WDDP_AutoSection>Automated deep drill</WDDP_AutoSection>
+  <WDDP_CommonSection>Shared settings</WDDP_CommonSection>
+  <WDDP_WorkSection>Work settings</WDDP_WorkSection>
+  <WDDP_ManualOverrideSize>Override manual drill footprint</WDDP_ManualOverrideSize>
+  <WDDP_ManualOverrideDrawSize>Override manual drill draw size</WDDP_ManualOverrideDrawSize>
+  <WDDP_ManualOverrideInteractionCell>Override manual drill interaction cell</WDDP_ManualOverrideInteractionCell>
+  <WDDP_ManualBypassPlacementRestriction>Ignore manual drill over-substructure restriction</WDDP_ManualBypassPlacementRestriction>
+  <WDDP_AutoOverrideSize>Override automated drill footprint</WDDP_AutoOverrideSize>
+  <WDDP_AutoOverrideDrawSize>Override automated drill draw size</WDDP_AutoOverrideDrawSize>
+  <WDDP_AutoBypassPlacementRestriction>Ignore automated drill over-substructure restriction</WDDP_AutoBypassPlacementRestriction>
+  <WDDP_OverrideTerrainAffordance>Override terrain requirement for both drills</WDDP_OverrideTerrainAffordance>
+  <WDDP_TerrainAffordance>Required terrain affordance (click to select)</WDDP_TerrainAffordance>
+  <WDDP_TerrainAffordanceMissing>Missing Def: {0}</WDDP_TerrainAffordanceMissing>
+  <WDDP_SizeX>Footprint X</WDDP_SizeX>
+  <WDDP_SizeZ>Footprint Z</WDDP_SizeZ>
+  <WDDP_DrawSizeX>Graphic draw size X</WDDP_DrawSizeX>
+  <WDDP_DrawSizeZ>Graphic draw size Z</WDDP_DrawSizeZ>
+  <WDDP_InteractionCellX>Interaction-cell X offset</WDDP_InteractionCellX>
+  <WDDP_InteractionCellZ>Interaction-cell Z offset</WDDP_InteractionCellZ>
+  <WDDP_OverrideWorkSpeed>Override work-speed multiplier</WDDP_OverrideWorkSpeed>
+  <WDDP_OverrideWorkPerTick>Override automated work per tick</WDDP_OverrideWorkPerTick>
+  <WDDP_SettingsWorkSpeed>Manual drill work-speed multiplier</WDDP_SettingsWorkSpeed>
   <WDDP_SettingsWorkSpeedValue>Current: {0}%</WDDP_SettingsWorkSpeedValue>
   <WDDP_SettingsWorkPerTick>Automated drill work per tick</WDDP_SettingsWorkPerTick>
+  <WDDP_SettingsWorkPerTickValue>Current: {0}</WDDP_SettingsWorkPerTickValue>
+  <WDDP_ResetSettings>Reset all Plus settings to defaults</WDDP_ResetSettings>
 </LanguageData>

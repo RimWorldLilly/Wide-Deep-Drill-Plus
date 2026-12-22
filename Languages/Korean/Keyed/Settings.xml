@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <WDDP_SettingsCategory>Wide Deep Drill Plus</WDDP_SettingsCategory>
-  <WDDP_SettingsWorkSpeed>작업 속도 배율</WDDP_SettingsWorkSpeed>
+  <WDDP_ManualSection>수동 심층 드릴</WDDP_ManualSection>
+  <WDDP_AutoSection>자동 심층 드릴</WDDP_AutoSection>
+  <WDDP_CommonSection>공통 설정</WDDP_CommonSection>
+  <WDDP_WorkSection>작업 설정</WDDP_WorkSection>
+  <WDDP_ManualOverrideSize>수동 드릴 점유 크기 재정의</WDDP_ManualOverrideSize>
+  <WDDP_ManualOverrideDrawSize>수동 드릴 그래픽 크기 재정의</WDDP_ManualOverrideDrawSize>
+  <WDDP_ManualOverrideInteractionCell>수동 드릴 상호작용 셀 재정의</WDDP_ManualOverrideInteractionCell>
+  <WDDP_ManualBypassPlacementRestriction>수동 드릴의 하부 구조물 배치 제한 무시</WDDP_ManualBypassPlacementRestriction>
+  <WDDP_AutoOverrideSize>자동 드릴 점유 크기 재정의</WDDP_AutoOverrideSize>
+  <WDDP_AutoOverrideDrawSize>자동 드릴 그래픽 크기 재정의</WDDP_AutoOverrideDrawSize>
+  <WDDP_AutoBypassPlacementRestriction>자동 드릴의 하부 구조물 배치 제한 무시</WDDP_AutoBypassPlacementRestriction>
+  <WDDP_OverrideTerrainAffordance>두 드릴의 지형 요구 조건 재정의</WDDP_OverrideTerrainAffordance>
+  <WDDP_TerrainAffordance>필요 지형 허용 조건 (눌러서 선택)</WDDP_TerrainAffordance>
+  <WDDP_TerrainAffordanceMissing>찾을 수 없는 Def: {0}</WDDP_TerrainAffordanceMissing>
+  <WDDP_SizeX>점유 크기 X</WDDP_SizeX>
+  <WDDP_SizeZ>점유 크기 Z</WDDP_SizeZ>
+  <WDDP_DrawSizeX>그래픽 표시 크기 X</WDDP_DrawSizeX>
+  <WDDP_DrawSizeZ>그래픽 표시 크기 Z</WDDP_DrawSizeZ>
+  <WDDP_InteractionCellX>상호작용 셀 X 오프셋</WDDP_InteractionCellX>
+  <WDDP_InteractionCellZ>상호작용 셀 Z 오프셋</WDDP_InteractionCellZ>
+  <WDDP_OverrideWorkSpeed>작업 속도 배율 재정의</WDDP_OverrideWorkSpeed>
+  <WDDP_OverrideWorkPerTick>자동 드릴 틱당 작업량 재정의</WDDP_OverrideWorkPerTick>
+  <WDDP_SettingsWorkSpeed>수동 드릴 작업 속도 배율</WDDP_SettingsWorkSpeed>
   <WDDP_SettingsWorkSpeedValue>현재: {0}%</WDDP_SettingsWorkSpeedValue>
-  <WDDP_SettingsWorkPerTick>자동 광역 심층 채굴기 틱당 작업량</WDDP_SettingsWorkPerTick>
+  <WDDP_SettingsWorkPerTick>자동 드릴 틱당 작업량</WDDP_SettingsWorkPerTick>
+  <WDDP_SettingsWorkPerTickValue>현재: {0}</WDDP_SettingsWorkPerTickValue>
+  <WDDP_ResetSettings>Plus 설정을 기본값으로 초기화</WDDP_ResetSettings>
 </LanguageData>
