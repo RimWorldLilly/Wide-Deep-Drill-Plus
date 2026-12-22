@@ -753,8 +753,8 @@ namespace WideDeepDrillPlus
             TerrainAffordanceDef current = DefDatabase<TerrainAffordanceDef>.GetNamedSilentFail(
                 settings.terrainAffordanceDefName);
             string currentLabel = current != null
-                ? current.LabelCap
-                : "WDDP_TerrainAffordanceMissing".Translate(settings.terrainAffordanceDefName);
+                ? current.LabelCap.ToString()
+                : "WDDP_TerrainAffordanceMissing".Translate(settings.terrainAffordanceDefName).ToString();
 
             listing.Label("WDDP_TerrainAffordance".Translate());
             if (!listing.ButtonText(currentLabel))
@@ -773,7 +773,7 @@ namespace WideDeepDrillPlus
             for (int i = 0; i < affordances.Count; i++)
             {
                 TerrainAffordanceDef selected = affordances[i];
-                options.Add(new FloatMenuOption(selected.LabelCap, delegate
+                options.Add(new FloatMenuOption(selected.LabelCap.ToString(), delegate
                 {
                     settings.terrainAffordanceDefName = selected.defName;
                     WideDeepDrillPlusMod.ApplyDrillDefSettings();

@@ -11,7 +11,7 @@
     <li><packageId>Natsuki.guangjue.deepdrill</packageId><displayName>Wide Deep Drill</displayName></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li><li>Natsuki.guangjue.deepdrill</li></loadAfter>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.14</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.15</modVersion>
   <description>[한국어]
 Wide Deep Drill의 수동·자동 심층 드릴을 확장하고, 점유 크기와 그래픽 크기, 상호작용 위치, 배치 제한 및 작업 수치를 모드 옵션에서 조정할 수 있게 합니다.
 
