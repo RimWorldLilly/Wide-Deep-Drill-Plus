@@ -11,7 +11,7 @@
     <li><packageId>Natsuki.guangjue.deepdrill</packageId><displayName>Wide Deep Drill</displayName></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li><li>Natsuki.guangjue.deepdrill</li></loadAfter>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.15</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.16</modVersion>
   <description>[한국어]
 Wide Deep Drill의 수동·자동 심층 드릴을 확장하고, 점유 크기와 그래픽 크기, 상호작용 위치, 배치 제한 및 작업 수치를 모드 옵션에서 조정할 수 있게 합니다.
 
@@ -24,5 +24,15 @@ Extends the manual and automated Wide Deep Drill with configurable footprints, d
 [설명서]
 한국어: https://github.com/RimWorldLilly/Wide-Deep-Drill-Plus/blob/main/README.ko.md
 English: https://github.com/RimWorldLilly/Wide-Deep-Drill-Plus/blob/main/README.en.md
-简体中文: https://github.com/RimWorldLilly/Wide-Deep-Drill-Plus/blob/main/README.zh-CN.md</description>
+简体中文: https://github.com/RimWorldLilly/Wide-Deep-Drill-Plus/blob/main/README.zh-CN.md
+
+[저작권 및 라이선스]
+저작권자: Copyright (C) 2026 Lilly
+라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
+라이선스 전문: https://github.com/RimWorldLilly/Wide-Deep-Drill-Plus/blob/main/LICENSE
+
+[Copyright &amp; License]
+Copyright holder: Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/Wide-Deep-Drill-Plus/blob/main/LICENSE</description>
 </ModMetaData>
