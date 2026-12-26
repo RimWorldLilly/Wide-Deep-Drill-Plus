@@ -60,6 +60,7 @@ The original Wide Deep Drill settings window remains available. Its per-resource
 - Changes made in Mod Settings are applied to the Defs immediately.
 - Changing a graphic draw size invalidates the cached graphic so it is recreated with the new size.
 - Values are stored in this mod's Mod Settings, not in individual saves.
+- Saved options are applied to the drill Defs after game startup has finished loading them, and numeric fields are initialized from the loaded values.
 - Existing drills refer to shared Def data for the affected properties. A footprint change also affects subsequent placement and building-size checks.
 
 ## Requirements

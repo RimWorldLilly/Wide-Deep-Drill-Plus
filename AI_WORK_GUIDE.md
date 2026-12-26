@@ -45,6 +45,8 @@
 - `PlaceWorker_InvalidOverSubstructure.AllowsPlacing`: 수동/자동 심층 드릴 Def에 대해 각각 옵션이 켜진 경우에만 배치 검사를 통과시킵니다. 다른 건설물의 같은 PlaceWorker 동작은 건드리지 않습니다.
 - `GuangJueDeepDrillSettings.DoWindowContents`: 원본 자원별 허용 목록을 유지하면서 Plus 작업 옵션을 원본 창 위쪽에 함께 표시합니다.
 - `CompGJDD_AutoDeepDrill.PostSpawnSetup`: 자동 드릴이 생성된 뒤 현재 자동 작업량 설정을 다시 반영합니다.
+- 모드 생성 시점에는 Def 데이터베이스가 아직 로드되지 않으므로, `LongEventHandler.ExecuteWhenFinished`에서 저장된 설정을 수동·자동 드릴 Def에 적용합니다.
+- Mod Settings 로드의 `PostLoadInit` 단계에서 숫자 입력 버퍼를 초기화합니다. 각 설정 창을 처음 그릴 때 저장된 숫자로 버퍼를 채우며, 입력 중 빈 문자열을 프레임마다 강제로 복원하지 않습니다.
 - `Dialog_ModSettings.PreClose`: 설정 창을 닫을 때 마지막 설정 저장을 보장합니다.
 
 ## 4. 설정 UI 항목
@@ -62,6 +64,7 @@
 - 배치 제한 우회는 `PlaceWorker_InvalidOverSubstructure` 하나에만 적용합니다. 다른 PlaceWorker, 지형, 맵 경계 등의 제한은 우회하지 않습니다.
 - 지형 설정은 두 드릴 Def 모두에 적용되는 공통 옵션입니다.
 - 설정은 Mod Settings에 저장되며 개별 세이브 데이터에 새 필드를 추가하지 않습니다.
+- 게임 시작 시 Def 로드가 끝난 뒤 저장된 옵션값을 다시 적용합니다. 숫자 입력칸은 저장된 값으로 초기화되며 입력 편집 중에는 입력 버퍼를 유지합니다.
 - 원본 Workshop 설명은 중국어와 영어를 제공합니다. 원본 Workshop 파일의 Languages 폴더를 GitHub에서 직접 확인할 수는 없었으므로 추가 원본 게임 번역 여부는 미확인입니다. 이 저장소의 실제 게임 번역 폴더는 English와 Korean입니다. 중국어 README는 원본 설명 언어를 계승한 문서입니다.
 
 ## 6. 검증 상태 및 작업 시 주의
@@ -70,6 +73,8 @@
 - [x] Harmony 3.0 및 원본 Wide Deep Drill PackageId 확인
 - [x] 원본/자동 드릴 Def 이름과 기존 옵션 구현 위치 확인
 - [ ] 실제 RimWorld 1.7 설치에서 빌드 및 게임 실행 검증
+- [x] Mod 인스턴스 생성 시 Def가 아직 로드되지 않은 초기화 순서를 고려해 옵션 적용을 로딩 완료 시점으로 지연
+- [x] 설정 PostLoadInit 후 숫자 입력 버퍼 초기화 및 창 최초 표시 시 설정값 동기화
 - [ ] 게임 내 모드 옵션 메뉴에서 각 토글/수치/지형 목록 검증
 - [ ] 수동·자동 드릴 각각의 건설 배치와 상호작용 셀 검증
 

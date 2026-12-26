@@ -18,8 +18,9 @@ namespace WideDeepDrillPlus
             Instance = this;
             Settings = GetSettings<WideDeepDrillPlusSettings>();
 
-            ApplyDrillDefSettings();
-            DrillSettingsWindowPatch.ApplyAutoDrillWorkPerTick();
+            // Mod instances are created before Def databases are populated.
+            // Apply persisted settings only after the initial loading event completes.
+            LongEventHandler.ExecuteWhenFinished(ApplyLoadedSettings);
         }
 
         public override string SettingsCategory()
@@ -35,6 +36,17 @@ namespace WideDeepDrillPlus
         internal static void ApplyDrillDefSettings()
         {
             DrillDefinitionSettings.Apply(Settings);
+        }
+
+        internal static void ApplyLoadedSettings()
+        {
+            if (Settings == null)
+            {
+                return;
+            }
+
+            ApplyDrillDefSettings();
+            DrillSettingsWindowPatch.ApplyAutoDrillWorkPerTick();
         }
 
         internal static void ApplyWorkPerTick(ThingDef def)
@@ -156,6 +168,16 @@ namespace WideDeepDrillPlus
             interactionCellZ = Mathf.Clamp(interactionCellZ, MinInteractionOffset, MaxInteractionOffset);
             workSpeedFactor = Mathf.Clamp(workSpeedFactor, MinWorkSpeedFactor, MaxWorkSpeedFactor);
             workPerTick = Mathf.Clamp(workPerTick, MinWorkPerTick, MaxWorkPerTick);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (string.IsNullOrWhiteSpace(terrainAffordanceDefName))
+                {
+                    terrainAffordanceDefName = "Walkable";
+                }
+
+                DrillSettingsWindowPatch.ResetNumericBuffers();
+            }
         }
     }
 
@@ -376,6 +398,7 @@ namespace WideDeepDrillPlus
         private static string autoSizeZBuffer = string.Empty;
         private static string autoDrawSizeXBuffer = string.Empty;
         private static string autoDrawSizeZBuffer = string.Empty;
+        private static bool numericBuffersInitialized;
         private static List<ThingDef> cachedDeepResources;
         private static Vector2 resourceScrollPosition;
         private static Vector2 settingsScrollPosition;
@@ -393,6 +416,8 @@ namespace WideDeepDrillPlus
             Rect headerRect = new Rect(inRect.x, inRect.y, inRect.width, headerHeight);
             Listing_Standard headerListing = new Listing_Standard();
             headerListing.Begin(headerRect);
+
+            EnsureNumericBuffers(settings);
 
             bool settingsChanged = false;
             bool autoWorkPerTickChanged = false;
@@ -443,6 +468,8 @@ namespace WideDeepDrillPlus
             {
                 return;
             }
+
+            EnsureNumericBuffers(settings);
 
             Rect viewRect = new Rect(0f, 0f, inRect.width - 16f, Mathf.Max(inRect.height, 1500f));
             Widgets.BeginScrollView(inRect, ref settingsScrollPosition, viewRect);
@@ -542,7 +569,7 @@ namespace WideDeepDrillPlus
             if (listing.ButtonText("WDDP_ResetSettings".Translate()))
             {
                 settings.ResetToDefaults();
-                ClearNumericBuffers();
+                ResetNumericBuffers();
                 settingsChanged = true;
                 defSettingsChanged = true;
                 autoWorkPerTickChanged = true;
@@ -626,11 +653,6 @@ namespace WideDeepDrillPlus
             float min,
             float max)
         {
-            if (string.IsNullOrEmpty(buffer))
-            {
-                buffer = value.ToString("0.##");
-            }
-
             Rect rowRect = listing.GetRect(30f);
             float fieldWidth = Mathf.Min(90f, rowRect.width * 0.35f);
             float sliderWidth = Mathf.Max(0f, rowRect.width - fieldWidth - 10f);
@@ -663,11 +685,6 @@ namespace WideDeepDrillPlus
             int min,
             int max)
         {
-            if (string.IsNullOrEmpty(buffer))
-            {
-                buffer = value.ToString();
-            }
-
             Rect rowRect = listing.GetRect(30f);
             float fieldWidth = Mathf.Min(90f, rowRect.width * 0.35f);
             float sliderWidth = Mathf.Max(0f, rowRect.width - fieldWidth - 10f);
@@ -789,8 +806,9 @@ namespace WideDeepDrillPlus
             WideDeepDrillPlusMod.Instance?.WriteSettings();
         }
 
-        private static void ClearNumericBuffers()
+        internal static void ResetNumericBuffers()
         {
+            numericBuffersInitialized = false;
             workSpeedBuffer = string.Empty;
             workPerTickBuffer = string.Empty;
             manualSizeXBuffer = string.Empty;
@@ -803,6 +821,28 @@ namespace WideDeepDrillPlus
             autoSizeZBuffer = string.Empty;
             autoDrawSizeXBuffer = string.Empty;
             autoDrawSizeZBuffer = string.Empty;
+        }
+
+        private static void EnsureNumericBuffers(WideDeepDrillPlusSettings settings)
+        {
+            if (numericBuffersInitialized || settings == null)
+            {
+                return;
+            }
+
+            workSpeedBuffer = settings.workSpeedFactor.ToString("0.##");
+            workPerTickBuffer = settings.workPerTick.ToString("0.##");
+            manualSizeXBuffer = settings.manualSizeX.ToString();
+            manualSizeZBuffer = settings.manualSizeZ.ToString();
+            manualDrawSizeXBuffer = settings.manualDrawSizeX.ToString("0.##");
+            manualDrawSizeZBuffer = settings.manualDrawSizeZ.ToString("0.##");
+            interactionCellXBuffer = settings.interactionCellX.ToString();
+            interactionCellZBuffer = settings.interactionCellZ.ToString();
+            autoSizeXBuffer = settings.autoSizeX.ToString();
+            autoSizeZBuffer = settings.autoSizeZ.ToString();
+            autoDrawSizeXBuffer = settings.autoDrawSizeX.ToString("0.##");
+            autoDrawSizeZBuffer = settings.autoDrawSizeZ.ToString("0.##");
+            numericBuffersInitialized = true;
         }
 
         internal static void ApplyAutoDrillWorkPerTick()
