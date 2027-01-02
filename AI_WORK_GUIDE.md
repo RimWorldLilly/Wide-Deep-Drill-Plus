@@ -46,7 +46,7 @@
 - `GuangJueDeepDrillSettings.DoWindowContents`: 원본 자원별 허용 목록을 유지하면서 Plus 작업 옵션을 원본 창 위쪽에 함께 표시합니다.
 - `CompGJDD_AutoDeepDrill.PostSpawnSetup`: 자동 드릴이 생성된 뒤 현재 자동 작업량 설정을 다시 반영합니다.
 - 모드 생성 시점에는 Def 데이터베이스가 아직 로드되지 않으므로, `LongEventHandler.ExecuteWhenFinished`에서 저장된 설정을 수동·자동 드릴 Def에 적용합니다.
-- Mod Settings 로드의 `PostLoadInit` 단계에서 숫자 입력 버퍼를 초기화합니다. 각 설정 창을 처음 그릴 때 저장된 숫자로 버퍼를 채우며, 입력 중 빈 문자열을 프레임마다 강제로 복원하지 않습니다.
+- Mod Settings 로드의 `PostLoadInit` 단계에서 숫자 입력 버퍼를 `null`로 초기화합니다. RimWorld 숫자 입력 위젯이 첫 렌더에서 로드된 설정값으로 버퍼를 생성하도록 맡깁니다. 빈 문자열은 위젯의 기본 초기화 조건(`buffer == null`)을 통과하지 못하므로 사용하지 않습니다.
 - `Dialog_ModSettings.PreClose`: 설정 창을 닫을 때 마지막 설정 저장을 보장합니다.
 
 ## 4. 설정 UI 항목

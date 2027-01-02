@@ -386,19 +386,18 @@ namespace WideDeepDrillPlus
     [HarmonyPatch(typeof(GuangJueDeepDrillSettings), nameof(GuangJueDeepDrillSettings.DoWindowContents))]
     internal static class DrillSettingsWindowPatch
     {
-        private static string workSpeedBuffer = string.Empty;
-        private static string workPerTickBuffer = string.Empty;
-        private static string manualSizeXBuffer = string.Empty;
-        private static string manualSizeZBuffer = string.Empty;
-        private static string manualDrawSizeXBuffer = string.Empty;
-        private static string manualDrawSizeZBuffer = string.Empty;
-        private static string interactionCellXBuffer = string.Empty;
-        private static string interactionCellZBuffer = string.Empty;
-        private static string autoSizeXBuffer = string.Empty;
-        private static string autoSizeZBuffer = string.Empty;
-        private static string autoDrawSizeXBuffer = string.Empty;
-        private static string autoDrawSizeZBuffer = string.Empty;
-        private static bool numericBuffersInitialized;
+        private static string workSpeedBuffer;
+        private static string workPerTickBuffer;
+        private static string manualSizeXBuffer;
+        private static string manualSizeZBuffer;
+        private static string manualDrawSizeXBuffer;
+        private static string manualDrawSizeZBuffer;
+        private static string interactionCellXBuffer;
+        private static string interactionCellZBuffer;
+        private static string autoSizeXBuffer;
+        private static string autoSizeZBuffer;
+        private static string autoDrawSizeXBuffer;
+        private static string autoDrawSizeZBuffer;
         private static List<ThingDef> cachedDeepResources;
         private static Vector2 resourceScrollPosition;
         private static Vector2 settingsScrollPosition;
@@ -417,7 +416,6 @@ namespace WideDeepDrillPlus
             Listing_Standard headerListing = new Listing_Standard();
             headerListing.Begin(headerRect);
 
-            EnsureNumericBuffers(settings);
 
             bool settingsChanged = false;
             bool autoWorkPerTickChanged = false;
@@ -469,7 +467,6 @@ namespace WideDeepDrillPlus
                 return;
             }
 
-            EnsureNumericBuffers(settings);
 
             Rect viewRect = new Rect(0f, 0f, inRect.width - 16f, Mathf.Max(inRect.height, 1500f));
             Widgets.BeginScrollView(inRect, ref settingsScrollPosition, viewRect);
@@ -808,41 +805,20 @@ namespace WideDeepDrillPlus
 
         internal static void ResetNumericBuffers()
         {
-            numericBuffersInitialized = false;
-            workSpeedBuffer = string.Empty;
-            workPerTickBuffer = string.Empty;
-            manualSizeXBuffer = string.Empty;
-            manualSizeZBuffer = string.Empty;
-            manualDrawSizeXBuffer = string.Empty;
-            manualDrawSizeZBuffer = string.Empty;
-            interactionCellXBuffer = string.Empty;
-            interactionCellZBuffer = string.Empty;
-            autoSizeXBuffer = string.Empty;
-            autoSizeZBuffer = string.Empty;
-            autoDrawSizeXBuffer = string.Empty;
-            autoDrawSizeZBuffer = string.Empty;
-        }
-
-        private static void EnsureNumericBuffers(WideDeepDrillPlusSettings settings)
-        {
-            if (numericBuffersInitialized || settings == null)
-            {
-                return;
-            }
-
-            workSpeedBuffer = settings.workSpeedFactor.ToString("0.##");
-            workPerTickBuffer = settings.workPerTick.ToString("0.##");
-            manualSizeXBuffer = settings.manualSizeX.ToString();
-            manualSizeZBuffer = settings.manualSizeZ.ToString();
-            manualDrawSizeXBuffer = settings.manualDrawSizeX.ToString("0.##");
-            manualDrawSizeZBuffer = settings.manualDrawSizeZ.ToString("0.##");
-            interactionCellXBuffer = settings.interactionCellX.ToString();
-            interactionCellZBuffer = settings.interactionCellZ.ToString();
-            autoSizeXBuffer = settings.autoSizeX.ToString();
-            autoSizeZBuffer = settings.autoSizeZ.ToString();
-            autoDrawSizeXBuffer = settings.autoDrawSizeX.ToString("0.##");
-            autoDrawSizeZBuffer = settings.autoDrawSizeZ.ToString("0.##");
-            numericBuffersInitialized = true;
+            // TextFieldNumeric initializes a null buffer from the current value.
+            // Keep buffers null after loading so the widget reads the restored settings.
+            workSpeedBuffer = null;
+            workPerTickBuffer = null;
+            manualSizeXBuffer = null;
+            manualSizeZBuffer = null;
+            manualDrawSizeXBuffer = null;
+            manualDrawSizeZBuffer = null;
+            interactionCellXBuffer = null;
+            interactionCellZBuffer = null;
+            autoSizeXBuffer = null;
+            autoSizeZBuffer = null;
+            autoDrawSizeXBuffer = null;
+            autoDrawSizeZBuffer = null;
         }
 
         internal static void ApplyAutoDrillWorkPerTick()
